@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+  index.html(画面の部品)
+  ToDoアプリの画面の骨組みを書いたファイルです。
+  見た目は style.css、動きは script.js に書いてあります。
+-->
+<html lang="ja">
+<head>
+  <!-- 文字コードの指定(日本語の文字化けを防ぎます) -->
+  <meta charset="UTF-8">
+  <!-- スマホでも見やすくするための指定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoリスト</title>
+  <!-- 見た目のファイルを読み込む -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- ===== 上部(画像とタイトル) ===== -->
+    <header class="header">
+      <img id="headerImage" class="header-image" src="images/sample.png" alt="ToDoリストのイラスト">
+      <h1 class="title">ToDoリスト</h1>
+    </header>
+
+    <!-- ===== 入力欄と追加ボタン ===== -->
+    <form id="todoForm" class="todo-form">
+      <input id="todoInput" class="todo-input" type="text" placeholder="やることを入力" autocomplete="off">
+      <button type="submit" class="add-button">追加</button>
+    </form>
+
+    <!-- ===== 残りの件数 ===== -->
+    <p id="todoCount" class="todo-count"></p>
+
+    <!-- ===== やることの一覧(script.jsで中身を作ります) ===== -->
+    <ul id="todoList" class="todo-list"></ul>
+
+    <!-- ===== 何も入っていないときのメッセージ ===== -->
+    <p id="emptyMessage" class="empty-message">まだやることがありません。</p>
+
+  </main>
+
+  <!-- 動きのファイルを読み込む(defer:画面を読み込んでから実行) -->
+  <script src="script.js" defer></script>
+</body>
+</html>

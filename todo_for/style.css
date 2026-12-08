@@ -1,0 +1,140 @@
+/*
+  style.css(見た目)
+  ToDoアプリの色・大きさ・並び方を決めるファイルです。
+  色を変えたいときは、下の「色の設定」の部分を書きかえてください。
+*/
+
+/* ===== 色の設定(ここを変えると全体の色が変わります) ===== */
+:root {
+  --bg-color: #ffffff;      /* 背景の色(白) */
+  --text-color: #222222;    /* 文字の色(黒に近い色) */
+  --sub-text-color: #777777;/* うすい文字の色 */
+  --border-color: #dddddd;  /* 線の色 */
+  --button-color: #222222;  /* ボタンの色 */
+  --button-text: #ffffff;   /* ボタンの文字の色 */
+}
+
+/* ===== 全体の基本設定 ===== */
+* {
+  box-sizing: border-box; /* 幅の計算に余白や線をふくめる */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  line-height: 1.6;
+}
+
+/* 中身をまとめる箱(画面の真ん中に、幅は最大600px) */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ===== 上部(画像とタイトル) ===== */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-image {
+  width: 120px;     /* 横幅は120px程度 */
+  max-width: 100%;  /* 画面からはみ出さないようにする */
+  height: auto;     /* 縦横の比率をたもつ */
+}
+
+.title {
+  margin: 8px 0 0;
+  font-size: 1.6rem;
+}
+
+/* ===== 入力欄と追加ボタン ===== */
+.todo-form {
+  display: flex; /* 横に並べる */
+  gap: 8px;
+}
+
+.todo-input {
+  flex: 1; /* 残りの幅いっぱいに広げる */
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.add-button {
+  padding: 10px 16px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--button-color);
+  color: var(--button-text);
+  cursor: pointer;
+}
+
+/* ===== 残りの件数 ===== */
+.todo-count {
+  margin: 16px 0 8px;
+  color: var(--sub-text-color);
+  font-size: 0.9rem;
+}
+
+/* ===== やることの一覧 ===== */
+.todo-list {
+  list-style: none; /* 先頭の点を消す */
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.todo-text {
+  flex: 1;
+  word-break: break-all; /* 長い文字でもはみ出さないように折り返す */
+}
+
+/* 完了した項目は取り消し線をつけて、うすい色にする */
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--sub-text-color);
+}
+
+.delete-button {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+/* ===== 何も入っていないときのメッセージ ===== */
+.empty-message {
+  text-align: center;
+  color: var(--sub-text-color);
+  margin-top: 24px;
+}
+
+/* 表示しないときに使うクラス */
+.hidden {
+  display: none;
+}
